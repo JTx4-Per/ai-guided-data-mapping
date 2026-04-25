@@ -1,0 +1,29 @@
+# Pilot scope allowlist. Phase 1 placeholder values.
+# Copy to allowlist.yaml and replace with the confirmed pilot scope.
+#
+# Behavior:
+#   - Only databases listed here are visible to the agent.
+#   - For each database, only the listed schemas are visible.
+#   - Use "*" as a single-element schema list to allow all schemas in a database
+#     (still subject to the Snowflake role's grants).
+
+databases:
+  - name: ANALYTICS_DEV
+    schemas:
+      - PUBLIC
+      - SALES
+      - CUSTOMER
+
+  - name: REFERENCE_DATA
+    schemas:
+      - "*"
+
+# Account-wide controls.
+controls:
+  # ACCOUNT_USAGE views are disabled in Phase 1 (INFORMATION_SCHEMA only).
+  account_usage_enabled: false
+  # Profiling and row sampling are disabled in Phase 1.
+  profiling_enabled: false
+  row_sampling_enabled: false
+  # Maximum rows returned by any single metadata query.
+  max_rows_per_query: 5000

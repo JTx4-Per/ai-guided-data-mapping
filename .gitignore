@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+secrets/
+data/
+*.db
+*.sqlite
+.pytest_cache/
+.ruff_cache/
+.coverage
+.idea/
+.vscode/
